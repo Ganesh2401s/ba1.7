@@ -1,157 +1,112 @@
 'use client';
 
 import { useState } from 'react';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { Controller, useForm } from 'react-hook-form';
 import { toast } from '@/components/ui/toast';
-import * as z from 'zod';
-
 import { Button } from '@/components/ui/button';
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import {
-  Field,
-  FieldContent,
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from '@/components/ui/field';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectSeparator,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
-
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-
-import { Edit } from 'lucide-react';
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { Edit2, Shield, User, Check, Loader2 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { authClient } from '@/lib/auth-client';
 import { cn } from '@/lib/utils';
 
-const roles = [
-  { label: 'Patient', value: 'patient' },
-  { label: 'Doctor', value: 'doctor' },
-  { label: 'Admin', value: 'admin' },
-] as const;
+const availableRoles = [
+  { label: 'Admin', value: 'admin', description: 'Full system & user access' },
+  { label: 'User', value: 'user', description: 'Standard user access' },
+  { label: 'Doctor', value: 'doctor', description: 'Healthcare provider access' },
+  { label: 'Patient', value: 'patient', description: 'Patient access' },
+];
 
-const formSchema = z.object({
-  role: z.enum(['patient', 'doctor', 'admin']),
-  userId: z.string().min(1, 'User ID is required'),
-});
-
-export default function UserRoleEdit({ userID, classname }: { userID: string; classname: string }) {
-  const [isSubmitting, setIsSubmitting] = useState(false);
+export default function UserRoleEdit({
+  userID,
+  currentRole = 'user',
+  className,
+}: {
+  userID: string;
+  currentRole?: string;
+  className?: string;
+}) {
+  const [isUpdating, setIsUpdating] = useState(false);
   const queryClient = useQueryClient();
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      role: 'patient',
-      userId: userID,
-    },
-  });
 
-  async function onSubmit(data: z.infer<typeof formSchema>) {
-    await authClient.admin.setRole(
-      {
-        userId: userID,
-        role: data.role as any,
-      },
-      {
-        onRequest: () => {
-          setIsSubmitting(true);
+  const handleRoleChange = async (newRole: string) => {
+    if (newRole === currentRole) return;
+
+    try {
+      setIsUpdating(true);
+      await authClient.admin.setRole(
+        {
+          userId: userID,
+          role: newRole as any,
         },
-        onSuccess: () => {
-          toast.add({ title: 'New Role setted by Admin' });
-          queryClient.invalidateQueries({ queryKey: ['users'] });
-          setIsSubmitting(false);
-        },
-        onError: (ctx) => {
-          console.log('error', ctx);
-          toast.add({ title: 'Something went wrong while setting up new role...' });
-        },
-      }
-    );
-  }
+        {
+          onSuccess: () => {
+            toast.add({ title: `Role updated to ${newRole}` });
+            queryClient.invalidateQueries({ queryKey: ['users'] });
+            setIsUpdating(false);
+          },
+          onError: (ctx) => {
+            setIsUpdating(false);
+            toast.add({
+              title: 'Role update failed',
+              description: ctx.error.message || 'Could not change user role.',
+            });
+          },
+        }
+      );
+    } catch (error) {
+      setIsUpdating(false);
+      console.error('Error changing user role:', error);
+    }
+  };
 
   return (
-    <div className={cn('border-transparent', classname)}>
-      <Popover>
-        <PopoverTrigger>
-          <Edit
-            className={`size-4 text-neutral-600 hover:text-blue-600 ${isSubmitting}? "opacity-5" : "opacity-1"`}
-          />
-        </PopoverTrigger>
-        <PopoverContent>
-          <Card className="w-full border-transparent sm:max-w-lg">
-            <CardHeader>
-              <CardTitle>Change User Role</CardTitle>
-              <CardDescription></CardDescription>
-            </CardHeader>
-            <CardContent>
-              <form id="form-rhf-select" onSubmit={form.handleSubmit(onSubmit)}>
-                <FieldGroup>
-                  <Controller
-                    name="role"
-                    control={form.control}
-                    render={({ field, fieldState }) => (
-                      <Field orientation="responsive" data-invalid={fieldState.invalid}>
-                        <FieldContent>
-                          <FieldLabel htmlFor="form-rhf-select-role"></FieldLabel>
-                          <FieldDescription></FieldDescription>
-                          {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-                        </FieldContent>
-                        <Select
-                          name={field.name}
-                          value={field.value}
-                          onValueChange={field.onChange}
-                        >
-                          <SelectTrigger
-                            id="form-rhf-select-role"
-                            aria-invalid={fieldState.invalid}
-                            className="min-w-30"
-                          >
-                            <SelectValue />
-                          </SelectTrigger>
-                          <SelectContent>
-                            {/* <SelectItem value="auto">Auto</SelectItem> */}
-                            <SelectSeparator />
-                            {roles.map((role) => (
-                              <SelectItem key={role.value} value={role.value}>
-                                {role.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                      </Field>
-                    )}
-                  />
-                </FieldGroup>
-              </form>
-            </CardContent>
-            <CardFooter>
-              <Field orientation="horizontal">
-                <Button type="button" variant="outline" onClick={() => form.reset()}>
-                  Reset
-                </Button>
-                <Button type="submit" form="form-rhf-select">
-                  Save
-                </Button>
-              </Field>
-            </CardFooter>
-          </Card>
-        </PopoverContent>
-      </Popover>
-    </div>
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        className={cn(
+          'flex size-7 cursor-pointer items-center justify-center rounded-lg border border-border/50 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30',
+          className
+        )}
+        aria-label="Change user role"
+        disabled={isUpdating}
+      >
+        {isUpdating ? (
+          <Loader2 className="size-3.5 animate-spin text-primary" />
+        ) : (
+          <Edit2 className="size-3.5" />
+        )}
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-48 p-1.5 shadow-lg">
+        <DropdownMenuLabel className="px-2 py-1 text-xs font-semibold text-muted-foreground">
+          Change Role
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {availableRoles.map((role) => (
+          <DropdownMenuItem
+            key={role.value}
+            className="flex cursor-pointer items-center justify-between px-2 py-1.5 text-xs"
+            onClick={() => handleRoleChange(role.value)}
+          >
+            <div className="flex items-center gap-2">
+              {role.value === 'admin' ? (
+                <Shield className="size-3.5 text-primary" />
+              ) : (
+                <User className="size-3.5 text-muted-foreground" />
+              )}
+              <span className="font-medium">{role.label}</span>
+            </div>
+            {currentRole === role.value && (
+              <Check className="size-3.5 text-primary" />
+            )}
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }

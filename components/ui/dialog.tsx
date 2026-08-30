@@ -62,17 +62,10 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={
-              <Button
-                variant="ghost"
-                className="absolute top-4 right-4 bg-secondary"
-                size="icon-sm"
-              />
-            }
+            className="absolute top-4 right-4 flex size-7 cursor-pointer items-center justify-center rounded-lg bg-secondary text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring/30"
+            aria-label="Close"
           >
-            <XIcon
-            />
-            <span className="sr-only">Close</span>
+            <XIcon className="size-4" />
           </DialogPrimitive.Close>
         )}
       </DialogPrimitive.Popup>
@@ -109,13 +102,14 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button variant="outline" />}>
+        <DialogPrimitive.Close className="inline-flex h-8 items-center justify-center rounded-xl border border-border bg-background px-3 text-sm font-medium hover:bg-muted focus:outline-none">
           Close
         </DialogPrimitive.Close>
       )}
     </div>
   )
 }
+
 
 function DialogTitle({ className, ...props }: DialogPrimitive.Title.Props) {
   return (

@@ -1,61 +1,71 @@
 'use client';
 
-import { Trash2 } from 'lucide-react';
+import { Trash2, Loader2 } from 'lucide-react';
 import { Button } from '../ui/button';
 import { authClient } from '@/lib/auth-client';
 import { toast } from '@/components/ui/toast';
 import { useQueryClient } from '@tanstack/react-query';
-import { BetterAuthError } from 'better-auth';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
-import { toDate } from 'date-fns';
 
-export default function DeleteUser({ userId }: { userId: string }) {
-  const [isRequesting, setIsRequesting] = useState<boolean>(false);
+export default function DeleteUser({
+  userId,
+  userName = 'this user',
+}: {
+  userId: string;
+  userName?: string;
+}) {
+  const [isDeleting, setIsDeleting] = useState<boolean>(false);
   const queryClient = useQueryClient();
 
-  const AdminDeleteUser = async (userId: string) => {
+  const handleDelete = async () => {
+    const confirmed = window.confirm(
+      `Are you sure you want to permanently delete ${userName}? This action cannot be undone.`
+    );
+    if (!confirmed) return;
+
     try {
+      setIsDeleting(true);
       await authClient.admin.removeUser(
         { userId },
         {
-          onRequest: () => {
-            setIsRequesting(true);
-          },
           onSuccess: () => {
-            setIsRequesting(false);
-            toast.add({ title: 'User deleted by Admin' });
+            setIsDeleting(false);
+            toast.add({ title: 'User deleted successfully' });
             queryClient.invalidateQueries({ queryKey: ['users'] });
           },
           onError: (ctx) => {
-            setIsRequesting(false);
-            console.log('error', ctx);
-            toast.add({ title: 'Something went wrong while deleting user...' });
+            setIsDeleting(false);
+            toast.add({
+              title: 'Failed to delete user',
+              description: ctx.error.message || 'An error occurred.',
+            });
           },
         }
       );
     } catch (error) {
-      console.error('Error deleting user via Admin Dashboard :', error);
-      if (error instanceof BetterAuthError) {
-        console.log(error.message);
-      }
+      setIsDeleting(false);
+      console.error('Error deleting user:', error);
     }
   };
 
   return (
-    <div>
-      <Button
-        onClick={() => AdminDeleteUser(userId)}
-        disabled={isRequesting}
-        variant="secondary"
-        aria-label="admin button for permanently deleting users"
-        className={cn(
-          'rounded-px cursor-pointer hover:ring',
-          isRequesting ? 'disabled:opacity-30' : ''
-        )}
-      >
+    <Button
+      onClick={handleDelete}
+      disabled={isDeleting}
+      variant="ghost"
+      size="icon-sm"
+      aria-label="Delete user"
+      className={cn(
+        'text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors',
+        isDeleting ? 'opacity-50 pointer-events-none' : ''
+      )}
+    >
+      {isDeleting ? (
+        <Loader2 className="size-3.5 animate-spin" />
+      ) : (
         <Trash2 className="size-3.5" />
-      </Button>
-    </div>
+      )}
+    </Button>
   );
 }
