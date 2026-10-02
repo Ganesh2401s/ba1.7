@@ -1,12 +1,15 @@
+CREATE TYPE "todo_priority" AS ENUM('low', 'medium', 'high', 'urgent');--> statement-breakpoint
+CREATE TYPE "todo_status" AS ENUM('pending', 'in_progress', 'completed', 'archived');--> statement-breakpoint
+CREATE TYPE "user_role" AS ENUM('admin', 'moderator', 'user', 'guest');--> statement-breakpoint
 CREATE TABLE "users_todos" (
-	"id" uuid PRIMARY KEY DEFAULT pg_catalog.gen_random_uuid(),
+	"id" uuid PRIMARY KEY DEFAULT uuidv7(),
 	"user_id" uuid NOT NULL,
 	"todos_title" text NOT NULL,
 	"todos_desc" text
 );
 --> statement-breakpoint
 CREATE TABLE "accounts" (
-	"id" uuid PRIMARY KEY DEFAULT pg_catalog.gen_random_uuid(),
+	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"issuer" text NOT NULL,
 	"account_id" text NOT NULL,
 	"provider_id" text NOT NULL,
@@ -23,7 +26,7 @@ CREATE TABLE "accounts" (
 );
 --> statement-breakpoint
 CREATE TABLE "sessions" (
-	"id" uuid PRIMARY KEY DEFAULT pg_catalog.gen_random_uuid(),
+	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"expires_at" timestamp NOT NULL,
 	"token" text NOT NULL UNIQUE,
 	"created_at" timestamp DEFAULT now() NOT NULL,
@@ -35,7 +38,7 @@ CREATE TABLE "sessions" (
 );
 --> statement-breakpoint
 CREATE TABLE "users" (
-	"id" uuid PRIMARY KEY DEFAULT pg_catalog.gen_random_uuid(),
+	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"name" text NOT NULL,
 	"email" text NOT NULL UNIQUE,
 	"email_verified" boolean DEFAULT false NOT NULL,
@@ -53,7 +56,7 @@ CREATE TABLE "users" (
 );
 --> statement-breakpoint
 CREATE TABLE "verifications" (
-	"id" uuid PRIMARY KEY DEFAULT pg_catalog.gen_random_uuid(),
+	"id" uuid PRIMARY KEY DEFAULT pg_catalog.uuidv7(),
 	"identifier" text NOT NULL,
 	"value" text NOT NULL,
 	"expires_at" timestamp NOT NULL,
@@ -67,4 +70,6 @@ CREATE INDEX "sessions_userId_idx" ON "sessions" ("user_id");--> statement-break
 CREATE INDEX "verifications_identifier_idx" ON "verifications" ("identifier");--> statement-breakpoint
 ALTER TABLE "users_todos" ADD CONSTRAINT "users_todos_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;--> statement-breakpoint
 ALTER TABLE "accounts" ADD CONSTRAINT "accounts_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;--> statement-breakpoint
-ALTER TABLE "sessions" ADD CONSTRAINT "sessions_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;
+ALTER TABLE "sessions" ADD CONSTRAINT "sessions_user_id_users_id_fkey" FOREIGN KEY ("user_id") REFERENCES "users"("id") ON DELETE CASCADE;--> statement-breakpoint
+CREATE VIEW "user_view" AS (select "id", "name", "email", "email_verified", "image", "created_at", "updated_at", "role", "banned", "ban_reason", "ban_expires", "last_login_method", "username", "display_username", "is_premium_user" from "users");--> statement-breakpoint
+CREATE VIEW "users_todos_view" AS (select "users_todos"."id", "users_todos"."todos_title", "users_todos"."todos_desc", "users"."id", "users"."name", "users"."email", "users"."username" from "users_todos" inner join "users" on "users_todos"."user_id" = "users"."id");

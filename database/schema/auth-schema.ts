@@ -11,7 +11,7 @@ import {
 
 export const users = pgTable("users", {
   id: uuid("id")
-    .default(sql`pg_catalog.gen_random_uuid()`)
+    .default(sql`pg_catalog.uuidv7()`)
     .primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
@@ -36,7 +36,7 @@ export const sessions = pgTable(
   "sessions",
   {
     id: uuid("id")
-      .default(sql`pg_catalog.gen_random_uuid()`)
+      .default(sql`pg_catalog.uuidv7()`)
       .primaryKey(),
     expiresAt: timestamp("expires_at").notNull(),
     token: text("token").notNull().unique(),
@@ -58,7 +58,7 @@ export const accounts = pgTable(
   "accounts",
   {
     id: uuid("id")
-      .default(sql`pg_catalog.gen_random_uuid()`)
+      .default(sql`pg_catalog.uuidv7()`)
       .primaryKey(),
     issuer: text("issuer").notNull(),
     accountId: text("account_id").notNull(),
@@ -91,7 +91,7 @@ export const verifications = pgTable(
   "verifications",
   {
     id: uuid("id")
-      .default(sql`pg_catalog.gen_random_uuid()`)
+      .default(sql`pg_catalog.uuidv7()`)
       .primaryKey(),
     identifier: text("identifier").notNull(),
     value: text("value").notNull(),

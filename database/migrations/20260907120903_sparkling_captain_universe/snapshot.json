@@ -1,11 +1,44 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "018fc82a-b093-4164-b275-abcea32b13ea",
+  "id": "c7ad68ed-3dae-4182-89eb-65ba28a170a3",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
   "ddl": [
+    {
+      "values": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "name": "todo_priority",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "values": [
+        "pending",
+        "in_progress",
+        "completed",
+        "archived"
+      ],
+      "name": "todo_status",
+      "entityType": "enums",
+      "schema": "public"
+    },
+    {
+      "values": [
+        "admin",
+        "moderator",
+        "user",
+        "guest"
+      ],
+      "name": "user_role",
+      "entityType": "enums",
+      "schema": "public"
+    },
     {
       "isRlsEnabled": false,
       "name": "users_todos",
@@ -41,7 +74,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "pg_catalog.gen_random_uuid()",
+      "default": "uuidv7()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -93,7 +126,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "pg_catalog.gen_random_uuid()",
+      "default": "pg_catalog.uuidv7()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -275,7 +308,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "pg_catalog.gen_random_uuid()",
+      "default": "pg_catalog.uuidv7()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -392,7 +425,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "pg_catalog.gen_random_uuid()",
+      "default": "pg_catalog.uuidv7()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -587,7 +620,7 @@
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": "pg_catalog.gen_random_uuid()",
+      "default": "pg_catalog.uuidv7()",
       "generated": null,
       "identity": null,
       "name": "id",
@@ -884,6 +917,28 @@
       "schema": "public",
       "table": "users",
       "entityType": "uniques"
+    },
+    {
+      "definition": "select \"id\", \"name\", \"email\", \"email_verified\", \"image\", \"created_at\", \"updated_at\", \"role\", \"banned\", \"ban_reason\", \"ban_expires\", \"last_login_method\", \"username\", \"display_username\", \"is_premium_user\" from \"users\"",
+      "with": null,
+      "withNoData": null,
+      "using": null,
+      "tablespace": null,
+      "materialized": false,
+      "name": "user_view",
+      "entityType": "views",
+      "schema": "public"
+    },
+    {
+      "definition": "select \"users_todos\".\"id\", \"users_todos\".\"todos_title\", \"users_todos\".\"todos_desc\", \"users\".\"id\", \"users\".\"name\", \"users\".\"email\", \"users\".\"username\" from \"users_todos\" inner join \"users\" on \"users_todos\".\"user_id\" = \"users\".\"id\"",
+      "with": null,
+      "withNoData": null,
+      "using": null,
+      "tablespace": null,
+      "materialized": false,
+      "name": "users_todos_view",
+      "entityType": "views",
+      "schema": "public"
     }
   ],
   "renames": []

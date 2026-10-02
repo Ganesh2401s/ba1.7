@@ -4,7 +4,7 @@ import { users } from "./auth-schema";
 
 export const usersTodos = pgTable('users_todos', {
     id: uuid("id")
-        .default(sql`pg_catalog.gen_random_uuid()`)
+        .default(sql`uuidv7()`)
         .primaryKey(),
     userId: uuid("user_id")
       .notNull()
