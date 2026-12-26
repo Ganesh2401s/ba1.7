@@ -3,6 +3,11 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   allowedDevOrigins: ['obstacle-onward-pretzel.ngrok-free.dev'],
   reactCompiler: true,
+  serverExternalPackages: [
+    'hono-openapi',
+    '@standard-community/standard-openapi',
+    '@standard-community/standard-json',
+  ],
   images: {
     remotePatterns: [
       {

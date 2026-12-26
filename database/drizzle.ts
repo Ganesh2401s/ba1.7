@@ -11,3 +11,10 @@ export const db = drizzle({
   relations: {...appRelations, ...authRelations},
   // logger: true,
 })
+
+export function extractRows<T = Record<string, unknown>>(
+  result: Awaited<ReturnType<typeof db.execute>>
+): T[] {
+  const res = Array.isArray(result) ? result[0] : result;
+  return (res?.rows ?? []) as T[];
+}

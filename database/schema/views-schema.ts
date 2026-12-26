@@ -1,29 +1,8 @@
-import { pgEnum, pgView } from "drizzle-orm/pg-core";
+import { pgView } from "drizzle-orm/pg-core";
 import { eq } from "drizzle-orm";
 import { users } from "./auth-schema";
 import { usersTodos } from "./app-schema";
-
-// 1. PostgreSQL Enums (tracked by Drizzle db:push)
-export const userRoleEnum = pgEnum("user_role", [
-  "admin",
-  "moderator",
-  "user",
-  "guest",
-]);
-
-export const todoPriorityEnum = pgEnum("todo_priority", [
-  "low",
-  "medium",
-  "high",
-  "urgent",
-]);
-
-export const todoStatusEnum = pgEnum("todo_status", [
-  "pending",
-  "in_progress",
-  "completed",
-  "archived",
-]);
+export * from "./enums";
 
 // 2. PostgreSQL Views (tracked by Drizzle db:push)
 export const userView = pgView("user_view").as((qb) =>

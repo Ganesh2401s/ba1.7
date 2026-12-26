@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { db } from "./drizzle";
+import { db, extractRows } from "./drizzle";
 
 /**
  * TypeScript wrappers to call the Neon PostgreSQL functions and views.
@@ -53,7 +53,7 @@ export interface UserStatsResult {
  */
 export async function getMostRecentUser(): Promise<string | null> {
   const result = await db.execute(sql`SELECT show_most_recent_user() AS recent_user`);
-  const row = result.rows[0] as { recent_user?: string } | undefined;
+  const row = extractRows<{ recent_user?: string }>(result)[0];
   return row?.recent_user ?? null;
 }
 
@@ -68,7 +68,7 @@ export async function searchUsers(
   const result = await db.execute(
     sql`SELECT * FROM search_users(${query}, ${limit}, ${offset})`
   );
-  return result.rows as unknown as UserSearchResult[];
+  return extractRows<UserSearchResult>(result);
 }
 
 /**
@@ -78,7 +78,7 @@ export async function getUserByIdentifier(identifier: string) {
   const result = await db.execute(
     sql`SELECT * FROM get_user_by_identifier(${identifier})`
   );
-  return result.rows[0] ?? null;
+  return extractRows(result)[0] ?? null;
 }
 
 /**
@@ -88,7 +88,7 @@ export async function getUserStats(userId: string): Promise<UserStatsResult | nu
   const result = await db.execute(
     sql`SELECT get_user_stats(${userId}::uuid) AS stats`
   );
-  const row = result.rows[0] as { stats?: UserStatsResult } | undefined;
+  const row = extractRows<{ stats?: UserStatsResult }>(result)[0];
   return row?.stats ?? null;
 }
 
@@ -97,7 +97,7 @@ export async function getUserStats(userId: string): Promise<UserStatsResult | nu
  */
 export async function cleanupExpiredSessions(): Promise<number> {
   const result = await db.execute(sql`SELECT cleanup_expired_sessions() AS count`);
-  const row = result.rows[0] as { count: number } | undefined;
+  const row = extractRows<{ count: number }>(result)[0];
   return row?.count ?? 0;
 }
 
@@ -126,20 +126,20 @@ export async function unbanUser(userId: string) {
  */
 export async function getUserSummaries(): Promise<UserSummary[]> {
   const result = await db.execute(sql`SELECT * FROM user_summary_view`);
-  return result.rows as unknown as UserSummary[];
+  return extractRows<UserSummary>(result);
 }
 
 export async function getActiveSessionsView() {
   const result = await db.execute(sql`SELECT * FROM active_sessions_view`);
-  return result.rows;
+  return extractRows(result);
 }
 
 export async function getUsersTodosView() {
   const result = await db.execute(sql`SELECT * FROM users_todos_view`);
-  return result.rows;
+  return extractRows(result);
 }
 
 export async function getBannedUsersView() {
   const result = await db.execute(sql`SELECT * FROM banned_users_view`);
-  return result.rows;
+  return extractRows(result);
 }

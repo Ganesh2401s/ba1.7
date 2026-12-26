@@ -16,7 +16,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
+import { Field, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 
 import Link from 'next/link';
@@ -157,15 +157,13 @@ export default function SignUpForm() {
   return (
     <Card
       className={cn(
-        // "mask-t-from-98% mask-r-from-98% mask-b-from-98% mask-l-from-98%",
-        'mx-auto h-fit w-full ring-0 sm:h-auto sm:w-[60%] sm:min-w-md md:min-w-3xl dark:ring-0',
-        'dark:bg-black dark:shadow-transparent',
-        'selection:bg-transparent',
-        '[box-shadow:rgba(60,64,67,0.3)_0px_1px_2px_0px,rgba(60,64,67,0.15)_0px_1px_3px_1px] transition-all duration-300 dark:shadow-xl/70 md:dark:ring-2 md:dark:ring-blue-700/50 md:dark:hover:shadow-blue-500'
+        'mx-auto w-full gap-3 py-4 selection:bg-transparent sm:w-[60%] sm:min-w-md md:min-w-3xl',
+        'rounded-2xl border border-primary/20 bg-card/60 shadow-xl backdrop-blur-md',
+        'transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10'
       )}
     >
-      <CardHeader className="mx-auto w-[90%] text-center">
-        <CardTitle className="-gap-y-2 mb-2 flex flex-col text-lg text-blue-700">
+      <CardHeader className="mx-auto w-[90%] gap-1 pb-0 text-center">
+        <CardTitle className="mb-1 flex flex-col gap-2 text-foreground">
           {/* <span>Welcome to</span> */}
           <div className="flex w-full items-center justify-center text-center">
             <Link href="/" className="group flex items-center gap-2 transition-all">
@@ -178,7 +176,7 @@ export default function SignUpForm() {
             </Link>
           </div>
         </CardTitle>
-        <CardDescription className="-mt-1 -mb-2 text-sm tracking-wider">
+        <CardDescription className="text-sm text-muted-foreground">
           Sign up using social logins
         </CardDescription>
       </CardHeader>
@@ -188,23 +186,23 @@ export default function SignUpForm() {
         <GoogleBtn />
       </div>
 
-      <div className="mx-auto mt-2 mb-2 flex w-full items-center justify-center gap-1">
-        <div className="h-1 flex-1 bg-linear-to-r from-blue-300 to-blue-500"></div>
-        <span className="font-semibold [font-variant:small-caps]">
+      <div className="mx-auto my-1 flex w-full items-center justify-center gap-2">
+        <div className="h-px flex-1 bg-linear-to-r from-primary/30 to-violet-500/50"></div>
+        <span className="text-xs font-medium text-muted-foreground">
           Or continue with Email & Username
         </span>
-        <div className="h-1 flex-1 bg-linear-to-l from-blue-300 to-blue-500"></div>
+        <div className="h-px flex-1 bg-linear-to-l from-primary/30 to-violet-500/50"></div>
       </div>
 
       <CardContent>
         <form id="form-rhf-input" onSubmit={form.handleSubmit(onSubmit)}>
-          <FieldGroup className="grid grid-cols-1 gap-x-10 px-2 md:grid-cols-2 md:px-10">
+          <FieldGroup className="grid grid-cols-1 gap-x-10 gap-y-3 px-2 md:grid-cols-2 md:gap-y-4 md:px-10">
             {/* Full Name Input */}
             <Controller
               name="name"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-input-name">Name</FieldLabel>
                   <Input
                     {...field}
@@ -213,8 +211,7 @@ export default function SignUpForm() {
                     placeholder="Bruce Wayne"
                     autoComplete="name"
                   />
-                  <FieldDescription />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
@@ -224,7 +221,7 @@ export default function SignUpForm() {
               name="username"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-input-username">Username</FieldLabel>
                   <Input
                     {...field}
@@ -233,8 +230,7 @@ export default function SignUpForm() {
                     placeholder="brucewayne_07"
                     autoComplete="username"
                   />
-                  <FieldDescription />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
@@ -244,7 +240,7 @@ export default function SignUpForm() {
               name="email"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-input-email">Email</FieldLabel>
                   <Input
                     {...field}
@@ -254,8 +250,7 @@ export default function SignUpForm() {
                     type="email"
                     autoComplete="email"
                   />
-                  <FieldDescription />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
@@ -265,7 +260,7 @@ export default function SignUpForm() {
               name="password"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-input-password">Password</FieldLabel>
                   <Input
                     {...field}
@@ -274,8 +269,7 @@ export default function SignUpForm() {
                     placeholder="iamVengeance"
                     autoComplete="new-password"
                   />
-                  <FieldDescription />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
@@ -283,18 +277,13 @@ export default function SignUpForm() {
         </form>
       </CardContent>
 
-      <CardFooter
-        className={cn(
-          // "border-t-transparent bg-inherit",
-          'mt-3 flex flex-col border-t-0 dark:bg-black'
-        )}
-      >
+      <CardFooter className="mt-1 flex flex-col border-t-0 pt-0">
         <Field
           orientation="horizontal"
           className="mx-auto flex w-[60%] place-content-center place-items-center justify-center gap-1"
         >
           <Button
-            className="cursor-pointer ring ring-blue-600/50 hover:scale-102 active:scale-102"
+            className="rounded-xl border border-border/80 ring-0 hover:scale-102 active:scale-102"
             type="button"
             variant="outline"
             onClick={() => form.reset()}
@@ -305,15 +294,15 @@ export default function SignUpForm() {
           <Button
             type="submit"
             form="form-rhf-input"
-            className="cursor-pointer duration-300 hover:bg-blue-400 hover:text-white hover:transition-all active:scale-95 active:bg-blue-100"
+            className="rounded-xl px-6 font-semibold shadow-md transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 active:scale-95"
           >
             Submit
           </Button>
         </Field>
-        <div className="mt-3 flex place-content-center place-items-center">
-          <p className="text-sm text-neutral-400">Already an existing user?</p>
+        <div className="mt-1 flex place-content-center place-items-center">
+          <p className="text-sm text-muted-foreground">Already an existing user?</p>
           <Button
-            className="-ml hover:scale-102 hover:font-semibold active:scale-98"
+            className="-ml hover:scale-102 hover:font-semibold active:scale-98 hover:text-primary"
             variant="link"
           >
             <Link href="/sign-in">Sign In</Link>

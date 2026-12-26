@@ -11,6 +11,8 @@ import {
   Home,
   ShieldCheck,
   Zap,
+  ListTodo,
+  Database,
 } from "lucide-react";
 import { ThemeToggleDropdown } from "./theme-dropdown";
 import NavbarAuthActions from "./navbar-auth-actions";
@@ -26,8 +28,15 @@ export default function Navbar() {
   const user = auth?.data?.user;
   const isAdmin = (user as { role?: string })?.role === "admin";
 
+  // Hide navbar on auth pages
+  if (pathname.startsWith('/sign-in') || pathname.startsWith('/sign-up') || pathname.startsWith('/verify-email')) {
+    return null;
+  }
+
   const navLinks = [
     { name: "Home", href: "/", icon: Home },
+    { name: "Todos", href: "/todos", icon: ListTodo },
+    { name: "Postgres", href: "/postgres", icon: Database },
     { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
     ...(isAdmin
       ? [{ name: "Admin", href: "/admin", icon: ShieldCheck }]

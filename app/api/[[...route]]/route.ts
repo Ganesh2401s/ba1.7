@@ -1,6 +1,5 @@
- import { Hono } from "hono";
+import { Hono } from "hono";
 import { openAPIRouteHandler } from "hono-openapi";
-import { handle } from "hono/vercel";
 import { auth } from "@/lib/auth";
 import { cors } from "hono/cors";
 import { Scalar } from "@scalar/hono-api-reference";
@@ -123,6 +122,11 @@ const routes = main.get(
 })
 
 .route("/", app)
+
+const handle =
+  (app: { fetch: (req: Request) => Response | Promise<Response> }) =>
+  (req: Request) =>
+    app.fetch(req);
 
 export const GET = handle(main);
 export const POST = handle(main);

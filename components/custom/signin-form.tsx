@@ -76,19 +76,13 @@ export default function SignInForm() {
   return (
     <Card
       className={cn(
-        'mx-auto w-full text-center ring-0 selection:bg-transparent sm:w-4/5 md:w-3/5',
-        // "[box-shadow:rgba(60,64,67,0.3)_0px_1px_2px_0px,rgba(60,64,67,0.15)_0px_1px_3px_1px]",
-        // "dark:border dark:border-zinc-500",
-        'ring-0 md:ring-1 dark:ring-transparent',
-
-        'dark:border-none dark:bg-black',
-        'transition-all duration-300 dark:shadow-2xl dark:ring-2 md:dark:ring-blue-600 md:dark:hover:shadow-blue-500'
-
-        // "mask-t-from-98% mask-r-from-98% mask-b-from-98% mask-l-from-98%",
+        'mx-auto w-full gap-4 py-4 text-center selection:bg-transparent sm:w-4/5 md:w-3/5',
+        'rounded-2xl border border-primary/20 bg-card/60 shadow-xl backdrop-blur-md',
+        'transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10'
       )}
     >
-      <CardHeader>
-        <CardTitle className="mb-2 bg-linear-to-bl from-green-300 to-blue-600 bg-clip-text text-2xl font-bold text-transparent sm:text-4xl md:text-4xl">
+      <CardHeader className="gap-1 pb-0">
+        <CardTitle className="mb-1 text-2xl font-extrabold tracking-tight text-foreground sm:text-4xl">
           <div className="flex w-full items-center justify-center text-center">
             <Link href="/" className="group flex items-center gap-2 transition-all">
               <div className="bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground flex h-10 w-10 items-center justify-center rounded-xl shadow-sm transition-all duration-300">
@@ -100,29 +94,29 @@ export default function SignInForm() {
             </Link>
           </div>
         </CardTitle>
-        <CardDescription className="text-md md:text-md -mt-1">
+        <CardDescription className="text-sm text-muted-foreground md:text-base">
           Sign in with Google & Github Social Logins
         </CardDescription>
-        <div className="mx-auto flex w-60 justify-evenly py-2">
+        <div className="mx-auto flex w-60 justify-evenly py-1">
           <GitHubBtn />
           <GoogleBtn />
         </div>
       </CardHeader>
 
-      <div className="mx-auto flex w-full items-center justify-center gap-1">
-        <div className="h-1 flex-1 bg-linear-to-r from-blue-300 to-blue-500"></div>
-        <span className="font-semibold [font-variant:small-caps]">Or continue with Username</span>
-        <div className="h-1 flex-1 bg-linear-to-l from-blue-300 to-blue-500"></div>
+      <div className="mx-auto flex w-full items-center justify-center gap-2">
+        <div className="h-px flex-1 bg-linear-to-r from-primary/30 to-violet-500/50"></div>
+        <span className="text-xs font-medium text-muted-foreground">Or continue with Username</span>
+        <div className="h-px flex-1 bg-linear-to-l from-primary/30 to-violet-500/50"></div>
       </div>
 
       <CardContent>
         <form id="form-rhf-demo" onSubmit={form.handleSubmit(onSubmit)}>
-          <FieldGroup className="px-2 sm:px-10">
+          <FieldGroup className="gap-4 px-2 sm:px-10">
             <Controller
               name="username"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-demo-username">Username</FieldLabel>
                   <Input
                     {...field}
@@ -131,7 +125,7 @@ export default function SignInForm() {
                     placeholder="Enter your Username..."
                     autoComplete="off"
                   />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
@@ -139,7 +133,7 @@ export default function SignInForm() {
               name="password"
               control={form.control}
               render={({ field, fieldState }) => (
-                <Field data-invalid={fieldState.invalid}>
+                <Field data-invalid={fieldState.invalid} className="gap-1.5">
                   <FieldLabel htmlFor="form-rhf-demo-password">Password</FieldLabel>
                   <Input
                     {...field}
@@ -148,17 +142,17 @@ export default function SignInForm() {
                     placeholder="Enter your Password..."
                     autoComplete="off"
                   />
-                  {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+                  {fieldState.invalid && <FieldError errors={[fieldState.error]} className="text-xs" />}
                 </Field>
               )}
             />
           </FieldGroup>
         </form>
       </CardContent>
-      <CardFooter className="mt-3 flex flex-col items-center justify-center border-t-transparent bg-inherit">
+      <CardFooter className="mt-1 flex flex-col items-center justify-center border-t-transparent bg-inherit pt-0">
         <Field orientation="horizontal" className="flex justify-center gap-2">
           <Button
-            className="group cursor-pointer rounded-md border border-none ring ring-blue-600/50 hover:scale-102 active:scale-102"
+            className="rounded-xl border border-border/80 ring-0 hover:scale-102 active:scale-102"
             type="button"
             variant="outline"
             onClick={() => form.reset()}
@@ -169,15 +163,15 @@ export default function SignInForm() {
             type="submit"
             form="form-rhf-demo"
             variant={'default'}
-            className="cursor-pointer rounded-md text-white duration-300 hover:bg-blue-400 hover:transition-all hover:text-shadow-2xs active:scale-95 active:bg-blue-200"
+            className="rounded-xl px-6 font-semibold shadow-md transition-all duration-300 hover:shadow-lg hover:shadow-primary/10 active:scale-95"
           >
             Submit
           </Button>
         </Field>
-        <div className="mt-2 -mb-2 flex place-content-center place-items-center">
-          <p className="text-sm text-neutral-400">Don&apos;t have an account?</p>
+        <div className="mt-1 flex place-content-center place-items-center">
+          <p className="text-sm text-muted-foreground">Don&apos;t have an account?</p>
           <Button
-            className="-ml cursor-pointer hover:scale-102 hover:font-semibold active:scale-98"
+            className="-ml cursor-pointer hover:scale-102 hover:font-semibold active:scale-98 hover:text-primary"
             variant={'link'}
           >
             <Link href={'/sign-up'}>Sign Up</Link>

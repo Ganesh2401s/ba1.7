@@ -11,6 +11,7 @@ import {
   Palette,
   CheckCircle2,
   Code2,
+  ListTodo,
 } from "lucide-react";
 import { useAuthInfo } from "@/components/custom/auth-query-provider";
 import UserAvatar from "@/components/custom/user-avatar";
@@ -57,6 +58,12 @@ export default function Home() {
   ];
 
   const quickLinks = [
+    {
+      title: "PostgreSQL Todos App",
+      description: "Tasks & workflows powered by Postgres functions, views, triggers & GIN indexes.",
+      href: "/todos",
+      icon: ListTodo,
+    },
     {
       title: "User Dashboard",
       description: "View user profile details and current active session data.",
@@ -146,6 +153,17 @@ export default function Home() {
                   </Link>
                 )}
 
+                <Link
+                  href="/todos"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "rounded-xl px-5 font-semibold gap-2 border-primary/30 bg-primary/5 text-primary hover:bg-primary/10"
+                  )}
+                >
+                  <ListTodo className="size-4" />
+                  Postgres Todos
+                </Link>
+
                 <SignOutBtn
                   variant="outline"
                   size="lg"
@@ -156,14 +174,25 @@ export default function Home() {
             ) : (
               <>
                 <Link
-                  href="/sign-up"
+                  href="/todos"
                   className={cn(
                     buttonVariants({ variant: "default", size: "lg" }),
-                    "rounded-xl px-6 font-semibold shadow-md"
+                    "rounded-xl px-6 font-semibold shadow-md gap-2"
+                  )}
+                >
+                  <ListTodo className="size-4" />
+                  Explore Postgres Todos
+                  <ArrowRight className="size-4" />
+                </Link>
+
+                <Link
+                  href="/sign-up"
+                  className={cn(
+                    buttonVariants({ variant: "outline", size: "lg" }),
+                    "rounded-xl px-6 font-semibold"
                   )}
                 >
                   Get Started
-                  <ArrowRight data-icon="inline-end" />
                 </Link>
 
                 <Link
