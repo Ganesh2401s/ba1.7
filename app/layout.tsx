@@ -26,8 +26,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.BETTER_AUTH_URL ?? 'http://localhost:3000'),
   title: 'Next.js + Better-Auth Starter',
-  description: 'Production-ready starter template with Next.js 16, Better-Auth, Drizzle ORM, and modern UI components.',
+  description:
+    'Production-ready starter template with Next.js 16, Better-Auth, Drizzle ORM, Neon PostgreSQL, and modern UI components.',
+  openGraph: {
+    title: 'Next.js + Better-Auth Starter',
+    description:
+      'Production-ready starter template with Next.js 16, Better-Auth, Drizzle ORM, Neon PostgreSQL, and modern UI components.',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Next.js + Better-Auth Starter',
+    description:
+      'Production-ready starter template with Next.js 16, Better-Auth, Drizzle ORM, Neon PostgreSQL, and modern UI components.',
+  },
 };
 
 export default function RootLayout({
