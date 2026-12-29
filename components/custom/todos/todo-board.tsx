@@ -412,7 +412,7 @@ export function TodoBoard() {
               value={priorityFilter}
               onValueChange={(val) => setPriorityFilter(val || "all")}
             >
-              <SelectTrigger className="w-[130px] h-9 text-xs">
+              <SelectTrigger className="w-32.5 h-9 text-xs">
                 <SelectValue placeholder="Priority" />
               </SelectTrigger>
               <SelectContent>
